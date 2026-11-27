@@ -1,31 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Titillium_Web, JetBrains_Mono } from "next/font/google";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
-
-const titillium = Titillium_Web({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "900"],
-  style: ["normal", "italic"],
-  variable: "--font-titillium",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-jetbrains",
-});
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  themeColor: "#E10600",
+  themeColor: "#0c0c0e",
 };
 
 export const metadata: Metadata = {
-  title: "F1 GRIDLE – The Ultimate Formula 1 Wordle & Guessing Game",
+  title: "GRIDLE — The Formula 1 guessing game · Seven laps to pole",
   description:
-    "Test your Formula 1 racing knowledge! Guess mystery F1 drivers, constructors, and Grand Prix circuits with 7 attempts, 6 progressive telemetry hints, and Wordle-style feedback.",
+    "Gridle is a daily Formula 1 guessing game. Find the mystery driver, constructor or circuit in seven laps — with livery themes, shift lights, a wind tunnel and more.",
   keywords: [
     "F1 Wordle",
     "Formula 1 game",
@@ -37,10 +25,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "F1 Gridle Team" }],
   openGraph: {
-    title: "F1 GRIDLE – The Ultimate Formula 1 Wordle",
-    description: "Can you guess today's mystery F1 driver, constructor, and circuit in 7 attempts?",
+    title: "GRIDLE — The Formula 1 guessing game · Seven laps to pole",
+    description:
+      "Gridle is a daily Formula 1 guessing game. Find the mystery driver, constructor or circuit in seven laps — with livery themes, shift lights, a wind tunnel and more.",
     type: "website",
-    siteName: "F1 GRIDLE",
+    siteName: "GRIDLE",
   },
 };
 
@@ -50,10 +39,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`dark ${titillium.variable} ${jetbrains.variable}`}>
-      <body suppressHydrationWarning className="min-h-screen bg-[#050608] text-zinc-100 antialiased font-sans selection:bg-[#E10600] selection:text-white">
-        {children}
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

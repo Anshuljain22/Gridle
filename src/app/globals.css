@@ -2,370 +2,290 @@
 @tailwind components;
 @tailwind utilities;
 
-:root, [data-theme="ferrari"] {
-  --background: #07090d;
-  --foreground: #f3f4f6;
-  --f1-red: #e10600;
-  --team-primary: #E10600;
-  --team-primary-dark: #9E0000;
-  --team-primary-light: #FF3B30;
-  --team-accent: #FFD700;
-  --team-glow: rgba(225, 6, 0, 0.45);
-  --team-glow-intense: rgba(225, 6, 0, 0.85);
-  --team-gradient: linear-gradient(135deg, #E10600 0%, #A80000 100%);
-  --team-gradient-h: linear-gradient(90deg, #E10600 0%, #B80000 100%);
-  --team-border: rgba(225, 6, 0, 0.6);
-  --team-bg-tint: rgba(225, 6, 0, 0.14);
+/* ───────────── Tokens ───────────── */
+:root {
+  /* livery (swapped at runtime) */
+  --bg: #e10600;
+  --ink: #fff3e0;
+  --pop: #ffd800;
+  /* fixed */
+  --tarmac: #0c0c0e;
+  --tarmac-2: #151518;
+  --paper: #efeadd;
+  --paper-ink: #0e0e0e;
+  --go: #19e68c;
+  --amber: #ffb703;
+  --purple: #b266ff;
 }
 
-[data-theme="mclaren"] {
-  --team-primary: #FF8000;
-  --team-primary-dark: #B85000;
-  --team-primary-light: #FFA033;
-  --team-accent: #00D2BE;
-  --team-glow: rgba(255, 128, 0, 0.45);
-  --team-glow-intense: rgba(255, 128, 0, 0.85);
-  --team-gradient: linear-gradient(135deg, #FF8000 0%, #D45B00 100%);
-  --team-gradient-h: linear-gradient(90deg, #FF8000 0%, #E66800 100%);
-  --team-border: rgba(255, 128, 0, 0.6);
-  --team-bg-tint: rgba(255, 128, 0, 0.14);
+html {
+  scroll-behavior: smooth;
+  background: var(--tarmac);
 }
-
-[data-theme="mercedes"] {
-  --team-primary: #00D2BE;
-  --team-primary-dark: #008779;
-  --team-primary-light: #33DDD0;
-  --team-accent: #E5E7EB;
-  --team-glow: rgba(0, 210, 190, 0.45);
-  --team-glow-intense: rgba(0, 210, 190, 0.85);
-  --team-gradient: linear-gradient(135deg, #00D2BE 0%, #008779 100%);
-  --team-gradient-h: linear-gradient(90deg, #00D2BE 0%, #009688 100%);
-  --team-border: rgba(0, 210, 190, 0.6);
-  --team-bg-tint: rgba(0, 210, 190, 0.14);
-}
-
-[data-theme="redbull"] {
-  --team-primary: #2563EB;
-  --team-primary-dark: #1E22AA;
-  --team-primary-light: #60A5FA;
-  --team-accent: #FBBF24;
-  --team-glow: rgba(37, 99, 235, 0.45);
-  --team-glow-intense: rgba(37, 99, 235, 0.85);
-  --team-gradient: linear-gradient(135deg, #2563EB 0%, #1E22AA 100%);
-  --team-gradient-h: linear-gradient(90deg, #2563EB 0%, #1D4ED8 100%);
-  --team-border: rgba(37, 99, 235, 0.6);
-  --team-bg-tint: rgba(37, 99, 235, 0.14);
-}
-
-[data-theme="astonmartin"] {
-  --team-primary: #00A389;
-  --team-primary-dark: #005C4D;
-  --team-primary-light: #00D4B2;
-  --team-accent: #CEDC00;
-  --team-glow: rgba(0, 163, 137, 0.45);
-  --team-glow-intense: rgba(0, 163, 137, 0.85);
-  --team-gradient: linear-gradient(135deg, #00A389 0%, #005C4D 100%);
-  --team-gradient-h: linear-gradient(90deg, #00A389 0%, #006F62 100%);
-  --team-border: rgba(0, 163, 137, 0.6);
-  --team-bg-tint: rgba(0, 163, 137, 0.14);
-}
-
-[data-theme="williams"] {
-  --team-primary: #0284C7;
-  --team-primary-dark: #002F6C;
-  --team-primary-light: #38BDF8;
-  --team-accent: #00A0DE;
-  --team-glow: rgba(2, 132, 199, 0.45);
-  --team-glow-intense: rgba(2, 132, 199, 0.85);
-  --team-gradient: linear-gradient(135deg, #0284C7 0%, #002F6C 100%);
-  --team-gradient-h: linear-gradient(90deg, #0284C7 0%, #0369A1 100%);
-  --team-border: rgba(2, 132, 199, 0.6);
-  --team-bg-tint: rgba(2, 132, 199, 0.14);
-}
-
 body {
-  color: var(--foreground);
-  background-color: var(--background);
-  background-image: 
-    radial-gradient(ellipse at 50% 0%, var(--team-glow, rgba(225, 6, 0, 0.1)) 0%, transparent 60%),
-    radial-gradient(ellipse at 85% 90%, rgba(16, 185, 129, 0.03) 0%, transparent 45%),
-    linear-gradient(145deg, #06070a 0%, #0a0d14 45%, #07090d 100%);
-  min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Archivo Variable", "Archivo Var", system-ui, sans-serif;
+  background: var(--tarmac);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  caret-color: var(--team-primary, #e10600);
-  transition: background-color 0.4s ease;
 }
-
 ::selection {
-  background-color: var(--team-primary, #e10600);
-  color: #ffffff;
+  background: var(--pop);
+  color: #000;
+}
+button {
+  cursor: pointer;
+}
+input::placeholder {
+  color: color-mix(in oklab, currentColor 35%, transparent);
 }
 
-/* Tabular figures for alignment in telemetry */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+/* ───────────── Textures ───────────── */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
-
-/* F1 Racetrack Kerbing Divider (Team Primary & White Alternating Blocks) */
-.kerb-divider {
-  height: 4px;
+.kerb {
   background: repeating-linear-gradient(
     90deg,
-    var(--team-primary, #e10600) 0px,
-    var(--team-primary, #e10600) 12px,
-    #ffffff 12px,
-    #ffffff 24px
+    #fff 0 28px,
+    var(--bg) 28px 56px
   );
-  opacity: 0.85;
 }
-
-.kerb-divider-vertical {
-  width: 4px;
+.kerb-v {
   background: repeating-linear-gradient(
     180deg,
-    var(--team-primary, #e10600) 0px,
-    var(--team-primary, #e10600) 12px,
-    #ffffff 12px,
-    #ffffff 24px
+    #fff 0 22px,
+    var(--bg) 22px 44px
   );
 }
-
-.asphalt-grain {
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.035) 0.6px, transparent 0.7px),
-    radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.025) 0.5px, transparent 0.6px),
-    linear-gradient(180deg, rgba(12, 14, 18, 0.2), rgba(5, 6, 8, 0.55));
-  background-size: 18px 18px, 22px 22px, 100% 100%;
+.checker {
+  --s: 22px;
+  background-image: conic-gradient(
+    #fff 25%,
+    #000 0 50%,
+    #fff 0 75%,
+    #000 0
+  );
+  background-size: calc(var(--s) * 2) calc(var(--s) * 2);
+}
+.tarmac-lines {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0 49.7%,
+    rgba(255, 255, 255, 0.05) 49.7% 50.3%,
+    transparent 50.3%
+  );
+  background-size: 120px 100%;
+}
+.dotgrid {
+  background-image: radial-gradient(
+    color-mix(in oklab, currentColor 22%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
 }
 
-.circuit-kerb {
-  stroke: var(--team-primary, #e10600);
-  stroke-dasharray: 6 6;
-  opacity: 0.55;
+/* career timeline: vertical on phones, horizontal from md up */
+.timeline-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+@media (min-width: 768px) {
+  .timeline-grid {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 1.5rem;
+  }
 }
 
-.circuit-racing-line {
-  stroke: #ffffff;
-  stroke-dasharray: 18 220;
-  animation: race-line 18s linear infinite;
-  filter: drop-shadow(0 0 6px var(--team-glow, rgba(225, 6, 0, 0.55)));
+/* hover-to-stretch headline buttons */
+.stretch {
+  font-variation-settings: "wdth" 72;
+  transition: font-variation-settings 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.stretch:hover,
+.stretch[data-active="true"] {
+  font-variation-settings: "wdth" 118;
+}
+.stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.38);
+  transition: color 0.3s, -webkit-text-stroke-color 0.3s;
+}
+.stretch:hover .stroke-text {
+  color: rgba(255, 255, 255, 0.92);
+  -webkit-text-stroke-color: transparent;
 }
 
-@keyframes race-line {
+/* ───────────── Shapes ───────────── */
+.skew-cell {
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+}
+.skew-tag {
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.skew-flag {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+}
+.split-a {
+  clip-path: polygon(0 0, 100% 0, 100% 56%, 0 44%);
+}
+.split-b {
+  clip-path: polygon(0 44%, 100% 56%, 100% 100%, 0 100%);
+}
+@media (min-width: 768px) {
+  .split-a {
+    clip-path: polygon(0 0, 57% 0, 43% 100%, 0 100%);
+  }
+  .split-b {
+    clip-path: polygon(57% 0, 100% 0, 100% 100%, 43% 100%);
+  }
+}
+
+/* ───────────── Motion ───────────── */
+@keyframes marquee {
   from {
-    stroke-dashoffset: 0;
+    transform: translateX(0);
   }
   to {
-    stroke-dashoffset: -900;
+    transform: translateX(-50%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.2);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-9px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+@keyframes ledflash {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.12;
+  }
+}
+@keyframes sweep {
+  0% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.16;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes confetti {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), 420px, 0) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+.animate-shake {
+  animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Subtle Carbon Fiber Weave */
-.carbon-grid {
-  background-image: 
-    linear-gradient(45deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%), 
-    linear-gradient(-45deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%), 
-    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.02) 75%), 
-    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.02) 75%);
-  background-size: 8px 8px;
-}
-
-/* F1 Frosted Glassmorphism Styles — translucent so circuits show through */
-.f1-glass {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.07) 0%,
-    rgba(10, 14, 22, 0.34) 100%
-  );
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 12px 36px 0 rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
-}
-
-.f1-glass-subtle {
-  background: rgba(8, 12, 20, 0.22);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    0 6px 20px 0 rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-}
-
-.f1-glass-interactive {
-  background: rgba(12, 16, 26, 0.28);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 8px 30px 0 rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.f1-glass-interactive:hover {
-  background: rgba(18, 24, 38, 0.42);
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow:
-    0 14px 42px 0 rgba(0, 0, 0, 0.35),
-    0 0 25px var(--team-glow, rgba(225, 6, 0, 0.12)),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
-}
-
-.f1-glass-modal {
-  background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(8, 10, 16, 0.55) 55%,
-    rgba(8, 10, 16, 0.62) 100%
-  );
-  backdrop-filter: blur(28px) saturate(170%);
-  -webkit-backdrop-filter: blur(28px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-
-/* Custom Scrollbars */
+/* scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #090b10;
+  background: var(--tarmac);
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #1f2532;
-  border-radius: 3px;
+  background: var(--bg);
+  border-radius: 10px;
+  border: 2px solid var(--tarmac);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--team-primary, #e10600);
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: color-mix(in oklab, currentColor 25%, transparent);
+  border-radius: 99px;
+  outline: none;
 }
-
-/* Start Light Glows */
-.start-light-on {
-  box-shadow: 0 0 12px rgba(225, 6, 0, 0.9), 0 0 24px rgba(225, 6, 0, 0.5);
-}
-
-.start-light-green {
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.9), 0 0 28px rgba(16, 185, 129, 0.5);
-}
-
-/* Keyframes for pulse */
-@keyframes radioWave {
-  0%, 100% { height: 4px; }
-  50% { height: 16px; }
-}
-
-.animate-radio-wave-1 {
-  animation: radioWave 0.8s ease-in-out infinite;
-}
-.animate-radio-wave-2 {
-  animation: radioWave 0.8s ease-in-out infinite 0.2s;
-}
-.animate-radio-wave-3 {
-  animation: radioWave 0.8s ease-in-out infinite 0.4s;
-}
-
-/* ==========================================================================
-   F1 COCKPIT MISSION CONTROL HARDWARE STYLING
-   Breaks away from generic rounded rectangles into precision motorsport HUDs
-   ========================================================================== */
-
-/* Precision mechanical 45° chamfered cuts */
-.cockpit-chamfer {
-  clip-path: polygon(
-    0 14px, 14px 0,
-    calc(100% - 14px) 0, 100% 14px,
-    100% calc(100% - 14px), calc(100% - 14px) 100%,
-    14px 100%, 0 calc(100% - 14px)
-  );
-}
-
-.cockpit-chamfer-top {
-  clip-path: polygon(
-    0 16px, 16px 0,
-    calc(100% - 16px) 0, 100% 16px,
-    100% 100%, 0 100%
-  );
-}
-
-.cockpit-chamfer-bottom {
-  clip-path: polygon(
-    0 0, 100% 0,
-    100% calc(100% - 16px), calc(100% - 16px) 100%,
-    16px 100%, 0 calc(100% - 16px)
-  );
-}
-
-/* Mechanical flight deck chassis bezel */
-.cockpit-bezel {
-  position: relative;
-  background: linear-gradient(180deg, rgba(20, 24, 34, 0.72) 0%, rgba(8, 11, 17, 0.88) 100%);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 20px 48px -12px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.6);
-}
-
-.cockpit-bezel-primary {
-  position: relative;
-  background: linear-gradient(180deg, rgba(16, 21, 32, 0.82) 0%, rgba(6, 8, 14, 0.94) 100%);
-  backdrop-filter: blur(28px) saturate(170%);
-  -webkit-backdrop-filter: blur(28px) saturate(170%);
-  border: 1px solid var(--team-border, rgba(225, 6, 0, 0.5));
-  box-shadow:
-    0 24px 60px -14px rgba(0, 0, 0, 0.75),
-    0 0 35px -8px var(--team-glow, rgba(225, 6, 0, 0.2)),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.8);
-}
-
-/* Titanium Allen hex bolt / mechanical fastener */
-.hex-rivet {
-  width: 7px;
-  height: 7px;
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #94a3b8, #334155 70%, #0f172a 100%);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 1px 2px rgba(0, 0, 0, 0.8);
-  border: 0.5px solid rgba(0, 0, 0, 0.6);
-  flex-shrink: 0;
+  background: var(--pop);
+  border: 4px solid var(--tarmac);
+  box-shadow: 0 0 0 2px var(--pop);
+  cursor: grab;
 }
-
-/* Diagonal carbon hazard stripes */
-.hazard-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.035) 0px,
-    rgba(255, 255, 255, 0.035) 8px,
-    transparent 8px,
-    transparent 16px
-  );
-}
-
-/* HUD telemetry reticle grid */
-.hud-reticle-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pop);
+  border: 4px solid var(--tarmac);
+  box-shadow: 0 0 0 2px var(--pop);
+  cursor: grab;
 }
